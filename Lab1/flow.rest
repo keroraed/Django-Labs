@@ -1,0 +1,107 @@
+@baseUrl = http://127.0.0.1:8000/api
+
+### ========================================
+### COURSES API
+### ========================================
+
+### 1. Get all courses (Public)
+GET {{baseUrl}}/courses/
+Accept: application/json
+
+###
+
+### 2. Create a new course (Requires Authentication)
+POST {{baseUrl}}/courses/
+Content-Type: application/json
+# Authorization: Basic username password
+
+{
+    "name": "Learn Django",
+    "description": "A comprehensive guide to building web apps with Django."
+}
+
+###
+
+### 3. Get a specific course by ID (Public)
+GET {{baseUrl}}/courses/1/
+Accept: application/json
+
+###
+
+### 4. Update a course completely (Requires Authentication)
+PUT {{baseUrl}}/courses/1/
+Content-Type: application/json
+
+{
+    "name": "Advanced Django",
+    "description": "Deep dive into Django REST framework."
+}
+
+###
+
+### 5. Partially update a course (Requires Authentication)
+PATCH {{baseUrl}}/courses/1/
+Content-Type: application/json
+
+{
+    "name": "Advanced Django REST Framework"
+}
+
+###
+
+### 6. Delete a course (Requires Authentication)
+DELETE {{baseUrl}}/courses/1/
+
+
+### ========================================
+### TRAINEES API
+### ========================================
+
+### 7. Get all trainees (Public)
+GET {{baseUrl}}/trainees/
+Accept: application/json
+
+###
+
+### 8. Create a new trainee (Requires Authentication)
+POST {{baseUrl}}/trainees/
+Content-Type: application/json
+
+{
+    "first_name": "John",
+    "last_name": "Doe",
+    "course": 1
+}
+
+###
+
+### 9. Get a specific trainee by ID (Public)
+GET {{baseUrl}}/trainees/1/
+Accept: application/json
+
+###
+
+### 10. Update a trainee completely (Requires Authentication)
+PUT {{baseUrl}}/trainees/1/
+Content-Type: application/json
+
+{
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "course": 1
+}
+
+###
+
+### 11. Partially update a trainee (Requires Authentication)
+PATCH {{baseUrl}}/trainees/1/
+Content-Type: application/json
+
+{
+    "first_name": "Janet"
+}
+
+###
+
+### 12. Delete a trainee (Requires Authentication)
+DELETE {{baseUrl}}/trainees/1/

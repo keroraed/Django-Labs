@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Trainees</h1>
+<a href="{% url 'trainee_create' %}">Add New Trainee</a>
+<ul>
+{% for trainee in trainees %}
+    <li>
+        <a href="{% url 'trainee_detail' trainee.pk %}">{{ trainee.first_name }} {{ trainee.last_name }}</a> ({{ trainee.course.name|default:"No Course Selected" }})
+        - <a href="{% url 'trainee_update' trainee.pk %}">Edit</a>
+        - <a href="{% url 'trainee_delete' trainee.pk %}">Delete</a>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ trainee.first_name }} {{ trainee.last_name }}</h1>
+<p>Course: {{ trainee.course.name|default:"Not enrolled" }}</p>
+<a href="{% url 'trainee_list' %}">Back to list</a>
+{% endblock %}

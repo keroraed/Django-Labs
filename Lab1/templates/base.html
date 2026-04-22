@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Django Lab{% endblock %}</title>
+</head>
+<body>
+    <nav style="background: #f4f4f4; padding: 10px; margin-bottom: 20px;">
+        <a href="{% url 'course_list' %}"><b>Courses</b></a> | 
+        <a href="{% url 'trainee_list' %}"><b>Trainees</b></a>
+    </nav>
+    <main style="padding: 10px;">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
